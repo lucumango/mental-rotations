@@ -4,38 +4,64 @@ const intro = magpieViews.view_generator("intro", {
     trials: 1,
     name: 'intro',
     // If you use JavaScripts Template String `I am a Template String`, you can use HTML <></> and javascript ${} inside
-    text:   `Thank you for joining our experiment.`,
-   buttonText: 'Begin the experiment'
+    text:   `Gracias por unirte a nuestro experimento!`,
+   buttonText: 'Empieza el experimento'
 });
 
 // For most tasks, you need instructions views
 const instructions_practice = magpieViews.view_generator("instructions", {
     trials: 1,
     name: 'instructions_practice',
-    title: 'General Instructions',
-    text:  `You will see pictures showing pairs of geometrical objects. Your task is to compare both objects in the pair and decide whether they are the same or different. You will need press button "F" if you think the objects are the same, and "J" if you think they are different. Please try to answer as quick and accurately as possible!
+    title: 'Instrucciones',
+    text:  `Verás imágenes mostrando pares de objetos geométricos. Tu tarea es comparar ambos objetos y determinar si son iguales o diferentes. Presiona "F" si piensas que son iguales, y "J" si crees que son distintos. Responde de la forma más rápida y precisa que puedas!
             <br />
             <br />
-            We will practice this first.`,
-    buttonText: 'go to practice'
+            Primero practiquemos`,
+    buttonText: 'Practicar'
 });
 
 const instructions_main = magpieViews.view_generator("instructions", {
     trials: 1,
     name: 'instructions_main',
-    title: 'Get ready for the main experiment',
-    text:  `After having practiced, we will now proceed to the main experiment. Please try to answer as quickly and accurately as possible!`,
-    buttonText: 'begin'
+    title: 'Alístate para el experimento principal',
+    text:  `Después de haber practicado, procederemos con el experimento principal. Responde tan rápido y preciso como puedas!`,
+    buttonText: 'Iniciar'
 });
+
+const nombre_apellido = magpieViews.view_generator("textbox_input", {
+    trials: 1,
+    name: 'nombre_apellido',
+    title: 'Identificación del participante',
+    text: 'Por favor, ingresa tu nombre y apellidos antes de continuar.',
+    buttonText: 'Continuar',
+    data: [
+        {
+            question: 'Por favor escribe tu nombre y apellidos:',
+            QUD: 'Nombre completo'
+        }
+    ]
+});
+
 
 
 // In the post test questionnaire you can ask your participants addtional questions
 const postTest = magpieViews.view_generator("post_test", {
-    trials: 1,
+      trials: 1,
     name: 'post_test',
-    title: 'Additional information',
-    text: 'Answering the following questions is optional, but your answers will help us analyze our results.'
+    title: 'Información adicional',
+    text: 'Por favor completa los siguientes datos.',
+    buttonText: 'Enviar respuestas',
 
+    age_question: '¿Cuál es tu edad?',
+    gender_question: 'Elige tu sexo',
+    gender_male: 'Masculino',
+    gender_female: 'Femenino',
+    edu_question: 'Nivel educativo actual',
+    edu_graduated_high_school: 'Secundaria',
+    edu_graduated_college: 'Universidad',
+    edu_higher_degree: 'Posgrado',
+    languages_question: 'Idioma principal',
+    comments_question: '¿Tienes algún comentario o sugerencia?',
     // You can change much of what appears here, e.g., to present it in a different language, as follows:
     // buttonText: 'Weiter',
     // age_question: 'Alter',
@@ -56,8 +82,8 @@ const postTest = magpieViews.view_generator("post_test", {
 const thanks = magpieViews.view_generator("thanks", {
     trials: 1,
     name: 'thanks',
-    title: 'Thank you for taking part in this experiment!',
-    prolificConfirmText: 'Press the button'
+    title: 'Gracias por formar parte de este experimento!',
+    prolificConfirmText: 'Presiona el botón para terminar'
 });
 
 /** trial (magpie's Trial Type Views) below
@@ -93,8 +119,8 @@ const practice = custom_views.keypress_rotation_practice({
     data: _.shuffle(practice_trials.key_press),
     key1: "f",
     key2: "j",
-    f: "same",
-    j: "different",
+    f: "igual",
+    j: "diferente",
 });
 
 
@@ -108,8 +134,8 @@ const main = custom_views.keypress_rotation_main({
     data: _.shuffle(main_trials.key_press),
     key1: "f",
     key2: "j",
-    f: "same",
-    j: "different",
+    f: "igual",
+    j: "diferente",
 });
 
 // There are many more templates available:

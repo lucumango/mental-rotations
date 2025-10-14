@@ -20,6 +20,7 @@ $("document").ready(function() {
             practice,
             instructions_main,
             main,
+            nombre_apellido,
             postTest,
             thanks,
         ],

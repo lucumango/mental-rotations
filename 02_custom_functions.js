@@ -44,7 +44,7 @@ const time_limit = function(data, next) {
     // Add timeouts to the timeoutarray
     // Reminds the participant to respond after 5 seconds
     window.timeout.push(setTimeout(function(){
-          $('#reminder').text('Please answer more quickly!');
+          $('#reminder').text('Responde más rápido porfis!');
     }, 5000));
     next();
 };
@@ -53,9 +53,9 @@ const time_limit = function(data, next) {
 check_response = function(data, next) {
     $('input[name=answer]').on('change', function(e) {
         if (e.target.value === data.correct) {
-            alert('Your answer is correct! Yey!');
+            alert('Tu respuesta es correcta! Wii!');
         } else {
-            alert('Sorry, this answer is incorrect :( The correct answer was ' + data.correct);
+            alert('Eso no estuvo del todo bien! La respuesta era ' + data.correct);
         }
         next();
     })
